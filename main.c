@@ -2,6 +2,7 @@
 #include <string.h>
 #include "cli.h"
 #include "detector.h"
+#include "run.h"
 
 int main(int argc, char *argv[]) {
 
@@ -32,6 +33,22 @@ int main(int argc, char *argv[]) {
         }
         
         printf("Language : %s\n", language);
+
+        if (strcmp(language, "C") == 0)
+        {
+            printf("Compiling...\n");
+            if (compileC(argv[1]) == 0)
+            {
+                printf("Compilation successful !\n");
+            }
+            else
+            {
+                fprintf(stderr, "Error : Compilation not successful.\n");
+
+                return 1;
+            }
+        }
+        
 
         return 0;
     }

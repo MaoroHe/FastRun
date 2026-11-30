@@ -1,0 +1,1 @@
+int compileC(const char *file);
