@@ -10,59 +10,67 @@ int main(int argc, char *argv[]) {
         displayHelp();
         return 0;
     }
-    else if (argc == 2) {     
-        const char *extension = getExtension(argv[1]);
 
-        if (extension == NULL)
-        {
-            fprintf(stderr, "Error : No filetype.\n");
+    if (argc > 2) {
+        fprintf(stderr, "Error : Too many arguments.\n");
 
-            return 1;
-        }
+        return 1;
+    }
+    
+    const char *extension = getExtension(argv[1]);
 
-        size_t length = strlen(argv[1]) - strlen(extension);
+    if (extension == NULL)
+    {
+        fprintf(stderr, "Error : No filetype.\n");
 
-        printf("Selected file : %s\n", argv[1]);
+        return 1;
+    }
 
-        const char *language = getLanguage(extension);
+    printf("Selected file : %s\n", argv[1]);
 
-        if (language == NULL)
-        {
-            fprintf(stderr, "Error : This language is not supported.\n");
+    const char *language = getLanguage(extension);
+
+    if (language == NULL)
+    {
+        fprintf(stderr, "Error : This language is not supported.\n");
+    
+        return 1;
+    }
+    
+    printf("Language : %s\n", language);
+
+    if (strcmp(language, "C") == 0)
+    {
+        size_t length = strlen(argv[1]) - strlen(extension);    
         
-            return 1;
-        }
-        
-        printf("Language : %s\n", language);
-
         char output[length + 1];
-
         getOutputName(argv[1], extension, output);
+
         printf("Output : %s\n", output);
 
-        if (strcmp(language, "C") == 0)
+        printf("Compiling...\n");
+        if (compileC(argv[1], output) != 0)
         {
-            printf("Compiling...\n");
-            if (compileC(argv[1], output) == 0)
-            {
-                printf("Compilation successful !\n");
+            fprintf(stderr, "Error : Compilation not successful.\n");
 
-                printf("Running...\n\n");
-                return runC(output);
-            }
-            else
-            {
-                fprintf(stderr, "Error : Compilation not successful.\n");
-
-                return 1;
-            }
+            return 1;
         }
-        
 
-        return 0;
+        printf("Compilation successful !\n");
+
+        printf("Running...\n\n");
+        return runC(output);
     }
-    else if (argc > 2) {
-        fprintf(stderr, "Error : Too many arguments.\n");
+    
+    if (strcmp(language, "Python") == 0)
+    {
+        printf("Running...\n\n");
+        return runPython(argv[1]);
+        
+    }
+    else
+    {
+        fprintf(stderr, "Error : Unsupported Language.");
 
         return 1;
     }

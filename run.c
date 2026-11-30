@@ -55,3 +55,9 @@ int runC(const char *output) {
 
     return executeCommand(args);
 }
+
+int runPython(const char *file) {
+    char *args[] = {"python3", (char *)file, NULL};
+
+    return executeCommand(args);
+}
