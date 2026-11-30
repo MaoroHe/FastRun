@@ -2,9 +2,8 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/wait.h>
-#include <stdlib.h>
 
-int compileC(const char *file) {
+int compileC(const char *file, const char *output) {
     pid_t pid = fork();
 
     if (pid == -1) {
@@ -13,7 +12,7 @@ int compileC(const char *file) {
         return 1;
     }
     else if (pid == 0) {
-        char *args[] = {"gcc", (char *)file, "-o", "test_program", NULL};
+        char *args[] = {"gcc", (char *)file, "-o", (char *)output, NULL};
 
         execvp(args[0], args);
 

@@ -1,4 +1,5 @@
 #include <string.h>
+#include <stdio.h>
 #include "detector.h"
 
 const char *getExtension(const char *filename) {
@@ -17,4 +18,11 @@ const char *getLanguage(const char *filetype) {
         return NULL;
     }
     
+}
+
+void getOutputName(const char *file, const char *extension, char *output) {
+    size_t length = strlen(file) - strlen(extension);
+    
+    strncpy(output, file, length);
+    output[length] = '\0';
 }

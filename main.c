@@ -19,7 +19,8 @@ int main(int argc, char *argv[]) {
 
             return 1;
         }
-        
+
+        size_t length = strlen(argv[1]) - strlen(extension);
 
         printf("Selected file : %s\n", argv[1]);
 
@@ -34,10 +35,15 @@ int main(int argc, char *argv[]) {
         
         printf("Language : %s\n", language);
 
+        char output[length + 1];
+
+        getOutputName(argv[1], extension, output);
+        printf("Output : %s\n", output);
+
         if (strcmp(language, "C") == 0)
         {
             printf("Compiling...\n");
-            if (compileC(argv[1]) == 0)
+            if (compileC(argv[1], output) == 0)
             {
                 printf("Compilation successful !\n");
             }

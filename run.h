@@ -1,1 +1,1 @@
-int compileC(const char *file);
+int compileC(const char *file, const char *output);
