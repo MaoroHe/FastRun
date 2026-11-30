@@ -46,6 +46,9 @@ int main(int argc, char *argv[]) {
             if (compileC(argv[1], output) == 0)
             {
                 printf("Compilation successful !\n");
+
+                printf("Running...\n\n");
+                return runC(output);
             }
             else
             {

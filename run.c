@@ -1,9 +1,10 @@
 #include "run.h"
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 #include <sys/wait.h>
 
-int compileC(const char *file, const char *output) {
+static int executeCommand(char *args[]) {
     pid_t pid = fork();
 
     if (pid == -1) {
@@ -12,8 +13,6 @@ int compileC(const char *file, const char *output) {
         return 1;
     }
     else if (pid == 0) {
-        char *args[] = {"gcc", (char *)file, "-o", (char *)output, NULL};
-
         execvp(args[0], args);
 
         perror("execvp");
@@ -37,4 +36,22 @@ int compileC(const char *file, const char *output) {
             return 1;
         }
     }
+}
+
+int compileC(const char *file, const char *output) {
+    char *args[] = {"gcc", (char *)file, "-o", (char *)output, NULL};
+
+    return executeCommand(args);
+}
+
+int runC(const char *output) {
+    size_t length = strlen(output);
+
+    char path[length + 3];
+
+    snprintf(path, sizeof(path), "./%s", output);
+
+    char *args[] = {path, NULL};
+
+    return executeCommand(args);
 }
