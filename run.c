@@ -1,4 +1,5 @@
 #include "run.h"
+#include "detector.h"
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -38,6 +39,8 @@ static int executeCommand(char *args[]) {
     }
 }
 
+// C
+
 int compileC(const char *file, const char *output) {
     char *args[] = {"gcc", (char *)file, "-o", (char *)output, NULL};
 
@@ -55,6 +58,30 @@ int runC(const char *output) {
 
     return executeCommand(args);
 }
+
+int handleC(const char *file,const char *extension) {
+    size_t length = strlen(file) - strlen(extension);    
+        
+    char output[length + 1];
+    getOutputName(file, extension, output);
+
+    printf("Output : %s\n", output);
+
+    printf("Compiling...\n");
+    if (compileC(file, output) != 0)
+    {
+        fprintf(stderr, "Error : Compilation not successful.\n");
+
+        return 1;
+    }
+
+    printf("Compilation successful !\n");
+
+    printf("Running...\n\n");
+    return runC(output);
+}
+
+// Python
 
 int runPython(const char *file) {
     char *args[] = {"python3", (char *)file, NULL};

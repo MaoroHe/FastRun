@@ -1,10 +1,14 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
 #include "cli.h"
 #include "detector.h"
 #include "run.h"
+#include "utils.h"
 
 int main(int argc, char *argv[]) {
+
+    // vérif de la commande
 
     if (argc == 1) {
         displayHelp();
@@ -16,6 +20,16 @@ int main(int argc, char *argv[]) {
 
         return 1;
     }
+
+    // vérifie que le dossier existe
+
+    if (fileExists(argv[1]) == false)
+    {
+        fprintf(stderr, "Error : File not found or inaccessible.\n");
+
+        return 1;
+    }
+    
     
     const char *extension = getExtension(argv[1]);
 
@@ -41,25 +55,7 @@ int main(int argc, char *argv[]) {
 
     if (strcmp(language, "C") == 0)
     {
-        size_t length = strlen(argv[1]) - strlen(extension);    
-        
-        char output[length + 1];
-        getOutputName(argv[1], extension, output);
-
-        printf("Output : %s\n", output);
-
-        printf("Compiling...\n");
-        if (compileC(argv[1], output) != 0)
-        {
-            fprintf(stderr, "Error : Compilation not successful.\n");
-
-            return 1;
-        }
-
-        printf("Compilation successful !\n");
-
-        printf("Running...\n\n");
-        return runC(output);
+        return handleC(argv[1], extension);
     }
     
     if (strcmp(language, "Python") == 0)
