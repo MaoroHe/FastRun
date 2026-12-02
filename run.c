@@ -1,6 +1,8 @@
 #include "run.h"
 #include "detector.h"
+#include "utils.h"
 #include <stdio.h>
+#include <stdbool.h>
 #include <string.h>
 #include <unistd.h>
 #include <sys/wait.h>
@@ -52,7 +54,14 @@ int runC(const char *output) {
 
     char path[length + 3];
 
-    snprintf(path, sizeof(path), "./%s", output);
+    if (output[0] == '/')
+    {
+        snprintf(path, sizeof(path), "%s", output);
+    }
+    else
+    {
+        snprintf(path, sizeof(path), "./%s", output);
+    }
 
     char *args[] = {path, NULL};
 
@@ -63,9 +72,16 @@ int handleC(const char *file,const char *extension) {
     size_t length = strlen(file) - strlen(extension);    
         
     char output[length + 1];
-    getOutputName(file, extension, output);
+    getOutputName(file, extension, output);    
 
     printf("Output : %s\n", output);
+
+    if (fileExists(output) == true)
+    {
+        fprintf(stderr, "Error : Output file already exist.\n");
+
+        return 1;
+    }
 
     printf("Compiling...\n");
     if (compileC(file, output) != 0)

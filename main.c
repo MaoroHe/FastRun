@@ -75,7 +75,7 @@ int main(int argc, char *argv[]) {
     }
     else
     {
-        fprintf(stderr, "Error : Unsupported Language.");
+        fprintf(stderr, "Error : Unsupported Language.\n");
 
         return 1;
     }
