@@ -29,6 +29,15 @@ int main(int argc, char *argv[]) {
 
         return 1;
     }
+
+    // vérifie que c'est un fichier et non un dossier
+
+    if (isRegularFile(argv[1]) == false)
+    {
+        fprintf(stderr, "Error : This is not a file.\n");
+
+        return 1;
+    }
     
     
     const char *extension = getExtension(argv[1]);
