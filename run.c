@@ -68,8 +68,17 @@ int runC(const char *output) {
     return executeCommand(args);
 }
 
-int handleC(const char *file,const char *extension) {
-    size_t length = strlen(file) - strlen(extension);    
+int handleC(const char *file, const char *extension) {
+    char directory[] = "/tmp/fastrun-XXXXXX";
+    size_t length = strlen(directory) + strlen("/program");
+
+    if (createTempDir(directory) == false) {
+        fprintf(stderr, "Error : Can't init temporary directory.\n");
+        
+        return 1;
+    }
+
+    printf("Temporary directory : %s\n", directory);
         
     char output[length + 1];
     getOutputName(file, extension, output);    

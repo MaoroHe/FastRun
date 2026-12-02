@@ -1,5 +1,6 @@
 #include <unistd.h>
 #include <stdbool.h>
+#include <stdlib.h>
 #include <sys/stat.h>
 
 bool fileExists(const char *file) {
@@ -15,4 +16,8 @@ bool isRegularFile(const char *file) {
     }
 
     return S_ISREG(info.st_mode);
+}
+
+bool createTempDir(char *directory) {
+    return mkdtemp(directory) != NULL;
 }
