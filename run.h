@@ -4,4 +4,4 @@ int runC(const char *output);
 
 int runPython(const char *file);
 
-int handleC(const char *file, const char *extension);
+int handleC(const char *file);

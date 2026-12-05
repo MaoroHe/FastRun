@@ -68,7 +68,7 @@ int runC(const char *output) {
     return executeCommand(args);
 }
 
-int handleC(const char *file, const char *extension) {
+int handleC(const char *file) {
     char directory[] = "/tmp/fastrun-XXXXXX";
     size_t length = strlen(directory) + strlen("/program");
 
@@ -81,16 +81,9 @@ int handleC(const char *file, const char *extension) {
     printf("Temporary directory : %s\n", directory);
         
     char output[length + 1];
-    getOutputName(file, extension, output);    
+    snprintf(output, sizeof(output), "%s/program", directory) ;   
 
     printf("Output : %s\n", output);
-
-    if (fileExists(output) == true)
-    {
-        fprintf(stderr, "Error : Output file already exist.\n");
-
-        return 1;
-    }
 
     printf("Compiling...\n");
     if (compileC(file, output) != 0)

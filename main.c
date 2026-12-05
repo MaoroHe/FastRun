@@ -64,7 +64,7 @@ int main(int argc, char *argv[]) {
 
     if (strcmp(language, "C") == 0)
     {
-        return handleC(argv[1], extension);
+        return handleC(argv[1]);
     }
     
     if (strcmp(language, "Python") == 0)
