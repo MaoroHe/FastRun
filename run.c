@@ -90,13 +90,21 @@ int handleC(const char *file) {
     {
         fprintf(stderr, "Error : Compilation not successful.\n");
 
+        rmdir(directory);
+
         return 1;
     }
 
     printf("Compilation successful !\n");
 
     printf("Running...\n\n");
-    return runC(output);
+
+    int runResult = runC(output);
+
+    unlink(output);
+    rmdir(directory);
+
+    return runResult;
 }
 
 // Python
