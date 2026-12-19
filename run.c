@@ -101,8 +101,13 @@ int handleC(const char *file) {
 
     int runResult = runC(output);
 
-    unlink(output);
-    rmdir(directory);
+    if (unlink(output) != 0) {
+        fprintf(stderr, "Warning : Can't delete temporary file : %s\n", output);
+    }
+
+    if (rmdir(directory) != 0) {
+        fprintf(stderr, "Warning : Can't delete directory : %s\n", directory);
+    }
 
     return runResult;
 }
